@@ -44,8 +44,6 @@ input:focus-visible,label.op:focus-within{outline:3px solid var(--sky);outline-o
 label.op{display:flex;align-items:center;gap:8px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;user-select:none}
 label.op input{width:18px;height:18px;margin:0;accent-color:#1368ce}
 label.op:has(input:checked){border-color:#1368ce;background:light-dark(#dcebfb,#1d3d66);font-weight:500}
-#otherTxt{margin-top:10px}
-#otherTxt:disabled{opacity:.5}
 .err{color:#d6283d;font-size:14px;margin-top:6px;display:none}
 fieldset.bad .err{display:block}
 fieldset.bad legend,fieldset.bad .lb{color:#d6283d}
@@ -73,7 +71,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 <fieldset id="fs-when"><legend>於何時發生遊戲異常問題？<span class="req">*</span></legend><div class="ops" id="when"></div><div class="err">請選擇發生時機</div></fieldset>
 
 <fieldset id="fs-what"><legend>遊戲異常狀況<span class="req">*</span> <span class="hint">（可複選）</span></legend><div class="ops" id="what"></div>
-<input type="text" id="otherTxt" placeholder="勾選「其他」後，請描述異常狀況" disabled>
+<label class="lb" for="otherTxt" style="margin-top:14px">異常狀況描述 <span class="hint">（選填）</span></label>
+<input type="text" id="otherTxt" placeholder="可補充說明遇到的情形">
 <div class="err" id="whatErr">請至少選擇一項異常狀況</div></fieldset>
 
 <button class="send" type="submit">送出通報</button>
@@ -129,21 +128,18 @@ const f=$('f'),other=$('otherTxt'),done=$('done');
 const now=new Date(),pad=n=>String(n).padStart(2,'0');
 $('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
 $('time').value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
-const otherBox=document.querySelector('input[name=what][value="其他"]');
-otherBox.addEventListener('change',()=>{other.disabled=!otherBox.checked;if(otherBox.checked)other.focus();});
 const val=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(e=>e.value);
 f.addEventListener('change',e=>{const fs=e.target.closest('fieldset');if(fs)fs.classList.remove('bad');});
 f.addEventListener('input',e=>{const fs=e.target.closest('fieldset');if(fs)fs.classList.remove('bad');});
 f.addEventListener('submit',async e=>{
  e.preventDefault();
  const d={occ:$('occ').value.trim(),date:$('date').value,time:$('time').value,plan:val('plan')[0],pre:val('pre')[0],when:val('when')[0],what:val('what')};
- const otherOn=d.what.includes('其他'),ot=other.value.trim();
- const checks=[['fs-occ',d.occ],['fs-dt',d.date&&d.time],['fs-plan',d.plan],['fs-pre',d.pre],['fs-when',d.when],['fs-what',d.what.length&&(!otherOn||ot)]];
- $('whatErr').textContent=d.what.length?'請描述「其他」的異常狀況':'請至少選擇一項異常狀況';
- let first=null;
+ const ot=other.value.trim();
+ const checks=[['fs-occ',d.occ],['fs-dt',d.date&&d.time],['fs-plan',d.plan],['fs-pre',d.pre],['fs-when',d.when],['fs-what',d.what.length]];
+  let first=null;
  for(const [id,ok] of checks){$(id).classList.toggle('bad',!ok);if(!ok&&!first)first=$(id);}
  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return;}
- const what=d.what.map(w=>w==='其他'?`其他（${ot}）`:w).join('、');
+ const what=d.what.join('、')+(ot?`（說明：${ot}）`:'');
  const txt=`【Kahoot 系統異常通報】
 遊戲場合：${d.occ}
 日期：${d.date.replaceAll('-','/')}
@@ -172,7 +168,7 @@ $('copy').addEventListener('click',async e=>{
  setTimeout(()=>b.textContent='複製通報內容',2500);
 });
 $('again').addEventListener('click',()=>{
- f.reset();other.disabled=true;
+ f.reset();
  $('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
  done.classList.remove('on');f.style.display='';window.scrollTo({top:0,behavior:'smooth'});
 });
