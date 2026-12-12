@@ -95,7 +95,7 @@ pre{text-align:left;white-space:pre-wrap;background:var(--bg);border:1px solid v
 <p class="msg">感謝您的反饋，我們非常重視您的使用體驗，將於蒐集相關資訊及問題後統整，回報給kahoot官方客服，確認是否近期kahoot維修更新導致帳號異常或其他因素。</p>
 <pre id="sum"></pre>
 <div class="acts">
-<a class="line" id="lineBtn" href="#" target="_blank" rel="noopener">傳給小幫手</a>
+<a class="line" id="lineBtn" href="https://line.me/R/oaMessage/@791kunoo/">傳給小幫手</a>
 <button class="sub" type="button" id="copy">複製通報內容</button>
 <button class="sub" type="button" id="again">重新填寫</button>
 </div>
@@ -149,7 +149,7 @@ f.addEventListener('submit',async e=>{
 發生時機：${d.when}
 異常狀況：${what}`;
  $('sum').textContent=txt;
- $('lineBtn').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(txt)}`;
+ $('lineBtn').href=`https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
  const btn=f.querySelector('.send');btn.disabled=true;btn.textContent='送出中…';
  let saved=!SCRIPT_URL?false:true;
  if(SCRIPT_URL){
@@ -161,6 +161,7 @@ f.addEventListener('submit',async e=>{
  f.style.display='none';done.classList.add('on');
  done.scrollIntoView({behavior:'smooth',block:'start'});
 });
+$('lineBtn').addEventListener('click',()=>{try{navigator.clipboard.writeText($('sum').textContent).catch(()=>{});}catch{}});
 $('copy').addEventListener('click',async e=>{
  const b=e.currentTarget;
  try{await navigator.clipboard.writeText($('sum').textContent);b.textContent='已複製 ✓';}
