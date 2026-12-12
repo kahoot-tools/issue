@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kahoot 系統異常快速通報</title>
+<meta name="claude:search" content="Kahoot 遊戲系統異常快速通報表單，使用者填寫遊戲場合、日期時間、租借方案、是否提前開好遊戲待機、異常發生時機與異常狀況後送出。送出後顯示感謝訊息，並可複製通報內容或傳送到 LINE 官方帳號。手機優先的簡潔表單，天藍色頂部色帶。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='14' height='14' rx='3' fill='%23e21b3c'/%3E%3Crect x='17' y='1' width='14' height='14' rx='3' fill='%231368ce'/%3E%3Crect x='1' y='17' width='14' height='14' rx='3' fill='%23d89e00'/%3E%3Crect x='17' y='17' width='14' height='14' rx='3' fill='%2326890c'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fb,#0b1726);--card:light-dark(#fff,#13243a);--ink:light-dark(#10223a,#e8f0f8);--mute:light-dark(#4d6178,#9db2c8);--line:light-dark(#d3dfe9,#2a4260);--sky:#4fb3e8;--acc:#ff7a1a;--chip:light-dark(#eef5fb,#1a3150)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--sky);color:#10223a;padding:32px 16px 72px}
+header .in{max-width:640px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.logo{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:52px;flex:none}
+.logo i{aspect-ratio:1;border-radius:5px;display:block}
+h1{font:600 clamp(26px,6vw,38px)/1.1 Outfit,"Noto Sans TC",sans-serif;margin:0}
+header p{margin:6px 0 0;font-size:15px}
+</style>
+<header><div class="in">
+<div class="logo" aria-hidden="true"><i style="background:#e21b3c"></i><i style="background:#1368ce"></i><i style="background:#d89e00"></i><i style="background:#26890c"></i></div>
+<div><h1>Kahoot 系統異常快速通報</h1><p>遊戲過程遇到問題？花 1 分鐘告訴我們，協助我們加速釐清原因。</p></div>
+</div></header>
+
+<style>
+main{max-width:640px;margin:-48px auto 40px;padding:0 12px}
+form,.done{background:var(--card);border-radius:18px;padding:22px 18px;box-shadow:0 6px 24px #10223a1a}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend,.lb{font-weight:700;margin-bottom:8px;display:block;padding:0}
+.req{color:var(--acc);margin-left:2px}
+.hint{font-weight:400;color:var(--mute);font-size:14px}
+input[type=text],input[type=date],input[type=time]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px}
+input:focus-visible,label.op:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.ops{display:flex;flex-wrap:wrap;gap:8px}
+label.op{display:flex;align-items:center;gap:8px;background:var(--chip);border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;user-select:none}
+label.op input{width:18px;height:18px;margin:0;accent-color:#1368ce}
+label.op:has(input:checked){border-color:#1368ce;background:light-dark(#dcebfb,#1d3d66);font-weight:500}
+#otherTxt{margin-top:10px}
+#otherTxt:disabled{opacity:.5}
+.err{color:#d6283d;font-size:14px;margin-top:6px;display:none}
+fieldset.bad .err{display:block}
+fieldset.bad legend,fieldset.bad .lb{color:#d6283d}
+button{font:700 17px "Noto Sans TC",sans-serif;border:0;border-radius:12px;min-height:52px;width:100%;cursor:pointer}
+.send{background:var(--acc);color:#fff}
+.send:hover{filter:brightness(1.05)}
+.sub{background:var(--chip);color:var(--ink);border:1.5px solid var(--line)}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+</style>
+<main>
+<form id="f" novalidate>
+<fieldset id="fs-occ"><label class="lb" for="occ">遊戲場合<span class="req">*</span> <span class="hint">（例：婚禮、尾牙、春酒、課堂、公司活動）</span></label>
+<input type="text" id="occ" list="occList" placeholder="請輸入遊戲場合" autocomplete="off">
+<datalist id="occList"><option value="婚禮"><option value="尾牙"><option value="春酒"><option value="公司活動"><option value="課堂教學"></datalist>
+<div class="err">請填寫遊戲場合</div></fieldset>
+
+<fieldset id="fs-dt"><span class="lb">發生日期與時間<span class="req">*</span></span>
+<div class="row"><input type="date" id="date" aria-label="日期"><input type="time" id="time" aria-label="時間"></div>
+<div class="err">請填寫日期與時間</div></fieldset>
+
+<fieldset id="fs-plan"><legend>租借方案<span class="req">*</span></legend><div class="ops" id="plan"></div><div class="err">請選擇租借方案</div></fieldset>
+
+<fieldset id="fs-pre"><legend>是否有提前開好遊戲待機？<span class="req">*</span></legend><div class="ops" id="pre"></div><div class="err">請選擇一項</div></fieldset>
+
+<fieldset id="fs-when"><legend>於何時發生遊戲異常問題？<span class="req">*</span></legend><div class="ops" id="when"></div><div class="err">請選擇發生時機</div></fieldset>
+
+<fieldset id="fs-what"><legend>遊戲異常狀況<span class="req">*</span> <span class="hint">（可複選）</span></legend><div class="ops" id="what"></div>
+<input type="text" id="otherTxt" placeholder="勾選「其他」後，請描述異常狀況" disabled>
+<div class="err" id="whatErr">請至少選擇一項異常狀況</div></fieldset>
+
+<button class="send" type="submit">送出通報</button>
+</form>
+
+<style>
+.done{display:none;text-align:center}
+.done.on{display:block}
+.ok{width:64px;height:64px;border-radius:50%;background:#26890c;color:#fff;display:grid;place-items:center;margin:4px auto 14px;font-size:34px;font-weight:700}
+.done h2{font:600 26px/1.2 Outfit,"Noto Sans TC",sans-serif;margin:0 0 12px}
+.msg{text-align:left;background:var(--chip);border-left:4px solid var(--sky);border-radius:8px;padding:14px 16px;margin:0 0 18px}
+pre{text-align:left;white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.6 "Noto Sans TC",sans-serif;margin:0 0 14px}
+.acts{display:grid;gap:10px}
+.line{background:#06c755;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px;min-height:52px;font-weight:700}
+.tip{font-size:14px;color:var(--mute);margin:10px 0 0}
+</style>
+<section class="done" id="done" aria-live="polite">
+<div class="ok" aria-hidden="true">✓</div>
+<h2>通報已完成</h2>
+<p class="msg">感謝您的反饋，我們非常重視您的使用體驗，將於蒐集相關資訊及問題後統整，回報給kahoot官方客服，確認是否近期kahoot維修更新導致帳號異常或其他因素。</p>
+<pre id="sum"></pre>
+<div class="acts">
+<a class="line" id="lineBtn" href="#" target="_blank" rel="noopener">傳給小幫手</a>
+<button class="sub" type="button" id="copy">複製通報內容</button>
+<button class="sub" type="button" id="again">重新填寫</button>
+</div>
+<p class="tip" id="fail" hidden>網路連線不穩，通報可能沒有送達，請點「傳給小幫手」把內容傳給我們。</p>
+<p class="tip">也可以點「傳給小幫手」，把通報內容傳到 LINE，方便我們更快協助您。</p>
+</section>
+</main>
+<style>
+footer{text-align:center;padding:0 16px 32px;color:var(--mute);font-size:15px}
+footer a{color:#06a74a;font-weight:700}
+</style>
+<footer>如有其他問題請聯絡 <a href="https://lin.ee/VGkH9Ps" target="_blank" rel="noopener">LINE 官方帳號 @791kunoo</a></footer>
+
+<script>
+{
+// 部署 Google Apps Script 後，把網址貼在這裡
+const SCRIPT_URL='';
+const LINE_ID='@791kunoo';
+const groups={
+ plan:{type:'radio',items:['200人','400人','800人','2000人']},
+ pre:{type:'radio',items:['是','否']},
+ when:{type:'radio',items:['遊戲開始前','遊戲進行中','頒獎台前']},
+ what:{type:'checkbox',items:['中斷連線','無法答題','整個跳掉','出現亂碼','其他']}
+};
+for(const [k,g] of Object.entries(groups)){
+ document.getElementById(k).innerHTML=g.items.map((t,i)=>`<label class="op"><input type="${g.type}" name="${k}" value="${t}" id="${k}${i}">${t}</label>`).join('');
+}
+const $=id=>document.getElementById(id);
+const f=$('f'),other=$('otherTxt'),done=$('done');
+const now=new Date(),pad=n=>String(n).padStart(2,'0');
+$('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+$('time').value=`${pad(now.getHours())}:${pad(now.getMinutes())}`;
+const otherBox=document.querySelector('input[name=what][value="其他"]');
+otherBox.addEventListener('change',()=>{other.disabled=!otherBox.checked;if(otherBox.checked)other.focus();});
+const val=n=>[...document.querySelectorAll(`input[name=${n}]:checked`)].map(e=>e.value);
+f.addEventListener('change',e=>{const fs=e.target.closest('fieldset');if(fs)fs.classList.remove('bad');});
+f.addEventListener('input',e=>{const fs=e.target.closest('fieldset');if(fs)fs.classList.remove('bad');});
+f.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const d={occ:$('occ').value.trim(),date:$('date').value,time:$('time').value,plan:val('plan')[0],pre:val('pre')[0],when:val('when')[0],what:val('what')};
+ const otherOn=d.what.includes('其他'),ot=other.value.trim();
+ const checks=[['fs-occ',d.occ],['fs-dt',d.date&&d.time],['fs-plan',d.plan],['fs-pre',d.pre],['fs-when',d.when],['fs-what',d.what.length&&(!otherOn||ot)]];
+ $('whatErr').textContent=d.what.length?'請描述「其他」的異常狀況':'請至少選擇一項異常狀況';
+ let first=null;
+ for(const [id,ok] of checks){$(id).classList.toggle('bad',!ok);if(!ok&&!first)first=$(id);}
+ if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return;}
+ const what=d.what.map(w=>w==='其他'?`其他（${ot}）`:w).join('、');
+ const txt=`【Kahoot 系統異常通報】
+遊戲場合：${d.occ}
+日期：${d.date.replaceAll('-','/')}
+時間：${d.time}
+租借方案：${d.plan}
+提前開好遊戲待機：${d.pre}
+發生時機：${d.when}
+異常狀況：${what}`;
+ $('sum').textContent=txt;
+ $('lineBtn').href=`https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodeURIComponent(txt)}`;
+ const btn=f.querySelector('.send');btn.disabled=true;btn.textContent='送出中…';
+ let saved=!SCRIPT_URL?false:true;
+ if(SCRIPT_URL){
+  try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({occ:d.occ,date:d.date,time:d.time,plan:d.plan,pre:d.pre,when:d.when,what,ua:navigator.userAgent})});}
+  catch{saved=false;}
+ }
+ btn.disabled=false;btn.textContent='送出通報';
+ $('fail').hidden=saved;
+ f.style.display='none';done.classList.add('on');
+ done.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',async e=>{
+ const b=e.currentTarget;
+ try{await navigator.clipboard.writeText($('sum').textContent);b.textContent='已複製 ✓';}
+ catch{const r=document.createRange();r.selectNodeContents($('sum'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='請長按反白內容手動複製';}
+ setTimeout(()=>b.textContent='複製通報內容',2500);
+});
+$('again').addEventListener('click',()=>{
+ f.reset();other.disabled=true;
+ $('date').value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+ done.classList.remove('on');f.style.display='';window.scrollTo({top:0,behavior:'smooth'});
+});
+}
+</script>
+</body>
+</html>
