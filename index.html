@@ -139,7 +139,7 @@ f.addEventListener('submit',async e=>{
   let first=null;
  for(const [id,ok] of checks){$(id).classList.toggle('bad',!ok);if(!ok&&!first)first=$(id);}
  if(first){first.scrollIntoView({behavior:'smooth',block:'center'});return;}
- const what=d.what.join('、')+(ot?`（說明：${ot}）`:'');
+ const what=d.what.join('、');
  const txt=`【Kahoot 系統異常通報】
 遊戲場合：${d.occ}
 日期：${d.date.replaceAll('-','/')}
@@ -147,13 +147,14 @@ f.addEventListener('submit',async e=>{
 租借方案：${d.plan}
 提前開好遊戲待機：${d.pre}
 發生時機：${d.when}
-異常狀況：${what}`;
+異常狀況：${what}`+(ot?`
+異常說明：${ot}`:'');
  $('sum').textContent=txt;
  $('lineBtn').href=`https://line.me/R/oaMessage/${LINE_ID}/?${encodeURIComponent(txt)}`;
  const btn=f.querySelector('.send');btn.disabled=true;btn.textContent='送出中…';
  let saved=!SCRIPT_URL?false:true;
  if(SCRIPT_URL){
-  try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({occ:d.occ,date:d.date,time:d.time,plan:d.plan,pre:d.pre,when:d.when,what,ua:navigator.userAgent})});}
+  try{await fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({occ:d.occ,date:d.date,time:d.time,plan:d.plan,pre:d.pre,when:d.when,what,note:ot,ua:navigator.userAgent})});}
   catch{saved=false;}
  }
  btn.disabled=false;btn.textContent='送出通報';
